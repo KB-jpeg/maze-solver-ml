@@ -4,7 +4,8 @@ import random
 grid = [[1, 1, 1, 1, 1],
         [0, 0, 0, 0, 0],
         [1, 0, 1, 0, 1],
-        [1, 0, 1, 0, "X"],
+        [1, 0, 1, 0, 1],
+        [1, 0, 0, 0, "X"],
         [1, 1, 1, 1, 1]]
 
 qtable = {}
@@ -17,7 +18,6 @@ for i in range(5):
                            "E": 0,
                            "S": 0,
                            "W": 0}
-
 
 current_pos = (1, 0)
 
@@ -65,7 +65,7 @@ def player_move(direction):
     else:
         return -0.1
 
-def try_move(epsilon):
+def try_move(epsilon, learning_rate, discount_factor):
     global current_pos
     moves = ["N", "E", "S", "W"]
 
@@ -78,7 +78,7 @@ def try_move(epsilon):
     pos_snapshot = current_pos
     reward = player_move(move)
     if reward == 1:
-        qtable[pos_snapshot][move] += 0.1 * (reward - qtable[pos_snapshot][move])
+        qtable[pos_snapshot][move] += learning_rate * (reward - qtable[pos_snapshot][move])
         current_pos = (1, 0)
     else:
-        qtable[pos_snapshot][move] += 0.1 * (reward + 0.95 * max(qtable[current_pos].values()) - qtable[pos_snapshot][move])
+        qtable[pos_snapshot][move] += learning_rate * (reward + discount_factor * max(qtable[current_pos].values()) - qtable[pos_snapshot][move])

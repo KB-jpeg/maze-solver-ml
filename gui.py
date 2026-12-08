@@ -14,6 +14,8 @@ cell = canvas.create_rectangle
 
 epsilon = DoubleVar(value=0.2)
 delay = IntVar(value=500)
+discount_factor = IntVar(value=0.95)
+learning_rate = IntVar(value=0.1)
 pause = BooleanVar(value=True)
 
 
@@ -29,6 +31,12 @@ slider_epsilon.pack()
 
 slider_delay = tk.Scale(root, variable=delay, from_=1, to=1000, resolution=1, orient=HORIZONTAL, label="Delay")
 slider_delay.pack()
+
+slider_discount_factor = tk.Scale(root, variable=discount_factor, from_=0, to=1, resolution=0.01, orient=HORIZONTAL, label="Discount factor")
+slider_discount_factor.pack()
+
+slider_learning_rate = tk.Scale(root, variable=learning_rate, from_=0, to=1, resolution=0.01, orient=HORIZONTAL, label="Learning rate")
+slider_learning_rate.pack()
 
 def toggle_pause():
     pause.set(not pause.get())

@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import *
 from tkinter.filedialog import asksaveasfilename, askopenfilename
 import agent
+import file_management
 
 root = tk.Tk()
 
@@ -54,14 +55,14 @@ button_pause = tk.Button(frame, text="Play/Pause", command=toggle_pause)
 button_pause.grid(row=3, column=0, columnspan=2, sticky="ew", pady=10)
 
 def save_file():
-    file = asksaveasfilename()
+    file = asksaveasfilename(defaultextension=".json", filetypes=(("JSON file", "*.json"),("All Files", "*.*")))
     if file:
-        agent.save_qtable(file)
+        file_management.save_qtable(file)
 
 def open_file():
-    file = askopenfilename()
+    file = askopenfilename(defaultextension=".json", filetypes=(("JSON file", "*.json"),("All Files", "*.*")))
     if file:
-        agent.read_qtable(file)
+        file_management.read_qtable(file)
 
 btn_save = tk.Button(frame, text = 'Save', command = lambda : save_file())
 btn_save.grid(row=4, column=0, sticky="ew", pady=10)

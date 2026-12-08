@@ -14,8 +14,8 @@ cell = canvas.create_rectangle
 
 epsilon = DoubleVar(value=0.2)
 delay = IntVar(value=500)
-discount_factor = IntVar(value=0.95)
-learning_rate = IntVar(value=0.1)
+discount_factor = DoubleVar(value=0.95)
+learning_rate = DoubleVar(value=0.1)
 pause = BooleanVar(value=True)
 
 

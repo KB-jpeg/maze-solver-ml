@@ -10,8 +10,8 @@ grid = [[1, 1, 1, 1, 1],
 
 qtable = {}
 
-for i in range(5):
-    for e in range(5):
+for i in range(len(grid)):
+    for e in range(len(grid[0])):
         if grid[i][e] == 0:
             key = (i, e)
             qtable[key] = {"N": 0,

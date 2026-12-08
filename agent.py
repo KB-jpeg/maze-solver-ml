@@ -48,7 +48,7 @@ def player_move(direction):
         case "W":
             proposed_pos = (current_pos[0], current_pos[1]-1)
     # Check whether its in bounds
-    if 0<=proposed_pos[0]<=4 and 0<=proposed_pos[1]<=4:
+    if 0<=proposed_pos[0] < len(grid) and 0<=proposed_pos[1] < len(grid[0]):
         # Check whether the space is empty
         if grid[proposed_pos[0]][proposed_pos[1]] == 0:
             current_pos = proposed_pos

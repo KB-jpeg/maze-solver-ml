@@ -3,18 +3,21 @@ from tkinter import *
 from tkinter.filedialog import asksaveasfilename, askopenfilename
 import agent
 import file_management
+import config
 
 root = tk.Tk()
+parent_frame = tk.Frame()
+parent_frame.pack(expand=True)
 
-width = 750
-height = 750
 cell_size = 150
+width = cell_size * len(config.grid[0])
+height = cell_size * len(config.grid)
 
-canvas = tk.Canvas(root, width=width, height=height, bd = 0, highlightthickness = 0, bg="white")
+canvas = tk.Canvas(parent_frame, width=width, height=height, bd = 0, highlightthickness = 0, bg="white")
 canvas.pack(side="left")
 cell = canvas.create_rectangle
 
-frame = tk.Frame(root)
+frame = tk.Frame(parent_frame)
 frame.pack(side="left", padx=20, pady=20)
 frame.columnconfigure(0, weight=1, minsize=175)
 frame.columnconfigure(1, weight=1, minsize=175)
@@ -75,16 +78,16 @@ def draw_grid(grid, current_pos):
     for i in range(len(grid)):
         for e in range(len(grid[i])):
             if grid[i][e] == 1:
-                color = "#000000"
+                color = config.wall_color
             elif grid[i][e] == 0:
                 color = "white"
             elif grid[i][e] == "X":
-                color = "yellow"
+                color = config.target_color
             x = e*cell_size
             y = i*cell_size
             cell((x, y, x+cell_size, y+cell_size), fill=color, outline="")
     x = current_pos[1]*cell_size
     y = current_pos[0]*cell_size
-    cell((x, y, x+cell_size, y+cell_size), fill="green", outline="")
+    cell((x, y, x+cell_size, y+cell_size), fill=config.player_color, outline="")
     label_steps.config(text=f"Steps: {agent.steps}")
     label_episode.config(text=f"Episode: {agent.episode}")

@@ -1,6 +1,9 @@
 from gui import draw_grid, root, epsilon, delay, pause, learning_rate, discount_factor
 import agent
 import config
+import file_management
+
+file_management.reset_qtable()
 
 def update():
     if not pause.get():

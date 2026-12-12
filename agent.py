@@ -2,7 +2,7 @@ import random
 import file_management
 import config
 
-current_pos = (1, 0)
+current_pos = config.starting_pos
 
 reward = 0
 

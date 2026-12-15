@@ -57,6 +57,12 @@ def toggle_pause():
 button_pause = tk.Button(frame, text="Play/Pause", command=toggle_pause)
 button_pause.grid(row=3, column=0, columnspan=2, sticky="ew", pady=10)
 
+button_reset_qtable = tk.Button(frame, text="Reset Q table", command=file_management.reset_qtable)
+button_reset_qtable.grid(row=5, column=0, sticky="ew", pady=5)
+
+button_reset_position = tk.Button(frame, text="Reset position")
+button_reset_position.grid(row=5, column=1, stick="ew", pady=5)
+
 def save_file():
     file = asksaveasfilename(defaultextension=".json", filetypes=(("JSON file", "*.json"),("All Files", "*.*")))
     if file:

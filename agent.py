@@ -36,6 +36,7 @@ def player_move(direction):
             steps = 0
             return +1
         else:
+            steps += 1
             return -0.1
     else:
         return -0.1
@@ -54,6 +55,10 @@ def try_move(epsilon, learning_rate, discount_factor):
     reward = player_move(move)
     if reward == 1:
         file_management.qtable[pos_snapshot][move] += learning_rate * (reward - file_management.qtable[pos_snapshot][move])
-        current_pos = (1, 0)
+        reset_position()
     else:
         file_management.qtable[pos_snapshot][move] += learning_rate * (reward + discount_factor * max(file_management.qtable[current_pos].values()) - file_management.qtable[pos_snapshot][move])
+
+def reset_position():
+    global current_pos
+    current_pos = config.starting_pos

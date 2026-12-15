@@ -11,8 +11,8 @@ def reset_timer_and_pos():
     agent.reset_position()
     root.after_cancel(timer)
     timer = root.after(delay.get(), update)
-    draw_grid(config.grid, agent.current_pos)
     agent.steps = 0
+    draw_grid(config.grid, agent.current_pos)
 
 gui.button_reset_position.config(command=reset_timer_and_pos)
 

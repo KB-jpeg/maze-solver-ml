@@ -26,11 +26,17 @@ def save_qtable(filename):
         f.write(data)
 
 def read_qtable(filename):
-    reset_qtable()
-    with open(filename, "r") as f:
-        data = json.load(f)
-    for key in data:
-        a, b = key.split(", ")
-        if (int(a), int(b)) in qtable.keys():
-            qtable[(int(a), int(b))] = data[key]
-    return qtable
+    try:
+        with open(filename, "r") as f:
+            data = json.load(f)
+        new = {}
+        for key in data:
+            a, b = key.split(", ")
+            if (int(a), int(b)) in qtable:
+                new[(int(a), int(b))] = data[key]
+        
+        reset_qtable()
+        qtable.update(new)
+    except Exception as e:
+        print(f"Error loading Q table: {e}")
+
